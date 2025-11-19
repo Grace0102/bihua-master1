@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiHua Master - 趣味学汉字</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Hanzi Writer Library for Stroke Order -->
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap');
+      
+      body {
+        font-family: 'Noto Sans SC', sans-serif;
+        background-color: #fefce8; /* warm yellow bg */
+      }
+      .font-cute {
+        font-family: 'ZCOOL KuaiLe', cursive;
+      }
+      .tian-zi-ge {
+        background-image: 
+          linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+          linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+        background-size: 50% 50%;
+        background-position: center;
+        border: 2px solid #d1d5db;
+        position: relative;
+      }
+      .tian-zi-ge::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border: 1px solid #e5e7eb;
+        border-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #e5e7eb 10px, #e5e7eb 11px) 1;
+        opacity: 0.5;
+        pointer-events: none;
+        z-index: 0;
+      }
+      /* Custom Dashed Lines for Tian Zi Ge center */
+      .cross-line-h {
+        position: absolute;
+        top: 50%; left: 0; right: 0;
+        border-top: 1px dashed #f87171;
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      .cross-line-v {
+        position: absolute;
+        left: 50%; top: 0; bottom: 0;
+        border-left: 1px dashed #f87171;
+        opacity: 0.4;
+        pointer-events: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
